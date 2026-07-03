@@ -2,8 +2,11 @@
   <div id="app">
     <img alt="Vue logo" src="./assets/logo.png" />
 
-    <!-- Add MyName -->
+    <!-- Week 1: MyName Component -->
     <MyName />
+
+    <!-- Week 2: Computed Properties & Directives -->
+    <JSON />
 
     <HelloWorld msg="Welcome to Your Vue.js App" />
   </div>
@@ -11,14 +14,16 @@
 
 <script>
 import HelloWorld from './components/HelloWorld.vue'
-// Add MyName
 import MyName from './components/MyName.vue'
+// Week 2 Component
+import JSON from './components/JSON.vue'
 
 export default {
   name: 'App',
   components: {
     HelloWorld,
-    MyName, // Add MyName
+    MyName,
+    JSON,
   },
 }
 </script>
