@@ -1,7 +1,16 @@
 <template>
-  <Form />
+  <component :is="activeLab" />
 </template>
 
 <script setup>
-import Form from './components/Form.vue'
+import Lab3App from './labs/Lab3App.vue'
+import PreviousLabsApp from './labs/PreviousLabsApp.vue'
+
+const labs = {
+  previous: PreviousLabsApp, // contain lab1 and lab2
+  lab3: Lab3App,
+}
+
+// Change this value to labs.previous to display the earlier lab work.
+const activeLab = labs.lab3
 </script>
