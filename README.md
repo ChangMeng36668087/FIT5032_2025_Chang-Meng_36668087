@@ -1,6 +1,6 @@
 # FIT5032 Lab Portfolio
 
-This repository contains the weekly lab work for FIT5032. It is built with Vue 3 and Vite, with Bootstrap 5 added for Lab 3.
+This repository contains the weekly lab work for FIT5032. It is built with Vue 3 and Vite, with Bootstrap 5 added for Lab 3 and PrimeVue added for Lab 4.
 
 ## Student Information
 
@@ -78,13 +78,40 @@ The responsive fields use the following Bootstrap classes:
 
 At 600px and 900px, the paired fields remain in two columns. Below 576px, each field occupies a full row.
 
+## Lab 4: Form Validation and PrimeVue DataTable
+
+Lab 4 extends the user information form with HTML built-in validation, Vue validation and a PrimeVue DataTable.
+
+Completed work:
+
+- Preserved an unvalidated Activity 1 form to demonstrate the original behaviour.
+- Added HTML built-in validation attributes for Activity 2.
+- Added five Vue validation groups for username, password, residency, gender and reason.
+- Added inline Bootstrap validation feedback on blur, input and form submission.
+- Installed PrimeVue and configured the Aura theme.
+- Replaced submitted cards with a sortable and paginated PrimeVue DataTable.
+- Used Bootstrap `md` breakpoints so the form uses one column at 600px and two columns at 900px.
+
+Main files:
+
+```text
+src/labs/Lab4App.vue
+src/components/lab4/ActivityOneForm.vue
+src/components/lab4/ActivityTwoForm.vue
+src/components/lab4/ValidatedUserTable.vue
+src/main.js
+```
+
+The Lab 4 page includes tabs for each assessed stage, making it possible to capture Activity 1, Activity 2 and Activity 3 separately.
+
 ## Switching Between Labs
 
-The earlier lab work and Lab 3 are separated into top-level components:
+The weekly lab work is separated into top-level components:
 
 ```text
 src/labs/PreviousLabsApp.vue
 src/labs/Lab3App.vue
+src/labs/Lab4App.vue
 ```
 
 Open `src/App.vue` and set `activeLab` to the page that should be displayed.
@@ -93,6 +120,12 @@ Display Lab 3:
 
 ```js
 const activeLab = labs.lab3
+```
+
+Display Lab 4:
+
+```js
+const activeLab = labs.lab4
 ```
 
 Display the Lab 1 and Lab 2 work:
