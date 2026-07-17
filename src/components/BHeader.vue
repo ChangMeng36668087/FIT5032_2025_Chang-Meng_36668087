@@ -1,52 +1,71 @@
 <template>
-  <!-- Using Bootstrap's Header template (starter code) -->
-  <!-- https://getbootstrap.com/docs/5.0/examples/headers/ -->
-  <div class="container">
-    <header class="d-flex justify-content-center py-3">
-      <ul class="nav nav-pills">
-        <li class="nav-item">
-          <a href="#" class="nav-link active" aria-current="page">Home (Week 4)</a>
-        </li>
-        <li class="nav-item"><a href="#" class="nav-link">About</a></li>
-        <li class="nav-item"><a href="#" class="nav-link">Contact us</a></li>
-      </ul>
-    </header>
-  </div>
+  <header class="site-header border-bottom">
+    <div class="container d-flex flex-wrap align-items-center justify-content-between gap-3 py-3">
+      <RouterLink class="brand" to="/">NoMash Library</RouterLink>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav nav-pills align-items-center gap-1">
+          <li class="nav-item">
+            <RouterLink to="/" class="nav-link">Home (Week 5)</RouterLink>
+          </li>
+          <li class="nav-item">
+            <RouterLink to="/about" class="nav-link">About</RouterLink>
+          </li>
+          <li v-if="!isAuthenticated" class="nav-item">
+            <RouterLink to="/login" class="nav-link">Login</RouterLink>
+          </li>
+          <li v-else class="nav-item">
+            <button type="button" class="nav-link logout-button" @click="handleLogout">
+              Logout
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 </template>
 
+<script setup>
+import { useRouter } from 'vue-router'
+import { isAuthenticated, logout } from '@/services/auth'
+
+const router = useRouter()
+
+const handleLogout = () => {
+  logout()
+  router.push({ name: 'Login' })
+}
+</script>
+
 <style scoped>
-.b-example-divider {
-  height: 3rem;
-  background-color: rgba(0, 0, 0, 0.1);
-  border: solid rgba(0, 0, 0, 0.15);
-  border-width: 1px 0;
-  box-shadow:
-    inset 0 0.5em 1.5em rgba(0, 0, 0, 0.1),
-    inset 0 0.125em 0.5em rgba(0, 0, 0, 0.15);
+.site-header {
+  background: #fff;
 }
 
-.form-control-dark {
+.brand {
+  color: #183153;
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nav-link {
+  color: #334155;
+}
+
+.nav-link.router-link-exact-active {
   color: #fff;
-  background-color: var(--bs-dark);
-  border-color: var(--bs-gray);
-}
-.form-control-dark:focus {
-  color: #fff;
-  background-color: var(--bs-dark);
-  border-color: #fff;
-  box-shadow: 0 0 0 0.25rem rgba(255, 255, 255, 0.25);
+  background: #0d6efd;
 }
 
-.bi {
-  vertical-align: -0.125em;
-  fill: currentColor;
+.logout-button {
+  border: 0;
+  background: transparent;
 }
 
-.text-small {
-  font-size: 85%;
-}
-
-.dropdown-toggle {
-  outline: 0;
+@media (max-width: 575.98px) {
+  .site-header .container {
+    justify-content: center !important;
+  }
 }
 </style>
