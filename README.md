@@ -104,7 +104,9 @@ src/main.js
 
 The Lab 4 page includes tabs for each assessed stage, making it possible to capture Activity 1, Activity 2 and Activity 3 separately.
 
-## Switching Between Labs
+## Switching Between Labs 1-4 on Main
+
+The following component selector applies only to Labs 1-4 on the `main` branch. Lab 5 must be opened with `git switch lab5` as described above.
 
 The weekly lab work is separated into top-level components:
 
@@ -114,7 +116,7 @@ src/labs/Lab3App.vue
 src/labs/Lab4App.vue
 ```
 
-Open `src/App.vue` and set `activeLab` to the page that should be displayed.
+Open `src/App.vue` and set `activeLab` to the Lab 1-4 page that should be displayed.
 
 Display Lab 3:
 
@@ -133,6 +135,62 @@ Display the Lab 1 and Lab 2 work:
 ```js
 const activeLab = labs.previous
 ```
+
+
+## Continue with Lab 5
+
+Lab 5 is maintained on the separate `lab5` branch because it starts from the Week 4 end project and introduces a different application structure with Vue Router.
+
+Before switching branches, check that the current work has been committed or safely stored:
+
+```sh
+git status
+```
+
+Switch from `main` to Lab 5:
+
+```sh
+git switch lab5
+```
+
+Confirm the active branch:
+
+```sh
+git branch --show-current
+```
+
+The output should be:
+
+```text
+lab5
+```
+
+Install the Lab 5 dependencies and start the application:
+
+```sh
+npm install
+npm run dev
+```
+
+Then open the local address displayed by Vite, normally `http://localhost:5173/`.
+
+To return to the Lab 1-4 portfolio on `main`:
+
+```sh
+git switch main
+npm install
+npm run dev
+```
+
+If Git reports that local changes would be overwritten, do not force the switch. Commit the current work or use `git stash` first.
+
+### Lab 5 Topics
+
+- Confirm-password and form-event validation.
+- VueJS DevTools component testing.
+- Vue Router navigation with Home, About and Login views.
+- Protected routes, authentication checks and conditional Login/Logout navigation.
+
 
 ## Recommended IDE Setup
 
