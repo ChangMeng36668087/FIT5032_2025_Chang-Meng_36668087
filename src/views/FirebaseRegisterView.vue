@@ -1,7 +1,7 @@
 <script setup>
 import { reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { firebaseConfigured } from '@/firebase'
+import { firebaseConfigured } from '@/Firebase/init'
 import { firebaseErrorMessage, registerFirebaseUser } from '@/services/firebaseAuth'
 
 const router = useRouter()

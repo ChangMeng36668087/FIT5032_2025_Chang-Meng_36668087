@@ -7,7 +7,7 @@ import {
   updateProfile
 } from 'firebase/auth'
 import { doc, getDoc, serverTimestamp, setDoc } from 'firebase/firestore'
-import { firebaseAuth, firebaseConfigured, firestore } from '@/firebase'
+import { firebaseAuth, firebaseConfigured, firestore } from '@/Firebase/init'
 
 const user = ref(null)
 const role = ref(null)
