@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { currentFirebaseUser, waitForFirebaseAuth } from '@/services/firebaseAuth'
+import AddBookView from '@/views/AddBookView.vue'
 import AboutView from '@/views/AboutView.vue'
 import FirebaseRegisterView from '@/views/FirebaseRegisterView.vue'
 import FirebaseSigninView from '@/views/FirebaseSigninView.vue'
@@ -42,6 +43,12 @@ const routes = [
     path: '/logout',
     name: 'Logout',
     component: LogoutView,
+    meta: { requiresAuth: true }
+  },
+  {
+    path: '/addbook',
+    name: 'AddBook',
+    component: AddBookView,
     meta: { requiresAuth: true }
   },
   {

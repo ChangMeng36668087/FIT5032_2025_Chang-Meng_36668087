@@ -6,7 +6,7 @@
       <nav aria-label="Primary navigation">
         <ul class="nav nav-pills align-items-center justify-content-center gap-1">
           <li class="nav-item">
-            <RouterLink to="/" class="nav-link">Home (Lab 7)</RouterLink>
+            <RouterLink to="/" class="nav-link">Home (Lab 8)</RouterLink>
           </li>
           <li class="nav-item">
             <RouterLink to="/about" class="nav-link">About</RouterLink>
@@ -20,6 +20,9 @@
             </li>
           </template>
           <template v-else>
+            <li class="nav-item">
+              <RouterLink to="/addbook" class="nav-link">Add Book</RouterLink>
+            </li>
             <li class="nav-item">
               <RouterLink to="/dashboard" class="nav-link">Dashboard</RouterLink>
             </li>

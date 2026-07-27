@@ -1,6 +1,6 @@
 <script setup>
 import BHeader from './components/BHeader.vue'
-import { firebaseConfigured } from './firebase'
+import { firebaseConfigured } from './Firebase/init'
 </script>
 
 <template>
