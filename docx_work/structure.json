@@ -1,0 +1,123 @@
+{
+  "paragraph_count": 9,
+  "inline_shape_count": 9,
+  "image_occurrence_count": 9,
+  "page_width_inches": 8.268055555555556,
+  "page_height_inches": 11.693055555555556,
+  "top_margin_inches": 1.0,
+  "bottom_margin_inches": 1.0,
+  "left_margin_inches": 1.25,
+  "right_margin_inches": 1.25,
+  "shape_sizes_inches": [
+    {
+      "width": 5.2515791776028,
+      "height": 3.720238407699038
+    },
+    {
+      "width": 5.234775809273841,
+      "height": 3.7083333333333335
+    },
+    {
+      "width": 5.0835290901137355,
+      "height": 3.6011898512685914
+    },
+    {
+      "width": 5.160714129483814,
+      "height": 3.9621806649168856
+    },
+    {
+      "width": 5.768055555555556,
+      "height": 4.335416666666666
+    },
+    {
+      "width": 5.768055555555556,
+      "height": 4.335416666666666
+    },
+    {
+      "width": 5.768055555555556,
+      "height": 3.8229166666666665
+    },
+    {
+      "width": 5.768055555555556,
+      "height": 3.8229166666666665
+    },
+    {
+      "width": 5.768055555555556,
+      "height": 3.4159722222222224
+    }
+  ],
+  "records": [
+    {
+      "body_index": 0,
+      "type": "paragraph",
+      "text": "",
+      "images": [
+        "image-01.png"
+      ]
+    },
+    {
+      "body_index": 1,
+      "type": "paragraph",
+      "text": "",
+      "images": [
+        "image-02.png"
+      ]
+    },
+    {
+      "body_index": 2,
+      "type": "paragraph",
+      "text": "",
+      "images": [
+        "image-03.png"
+      ]
+    },
+    {
+      "body_index": 3,
+      "type": "paragraph",
+      "text": "",
+      "images": [
+        "image-04.png"
+      ]
+    },
+    {
+      "body_index": 4,
+      "type": "paragraph",
+      "text": "",
+      "images": [
+        "image-05.tmp"
+      ]
+    },
+    {
+      "body_index": 5,
+      "type": "paragraph",
+      "text": "",
+      "images": [
+        "image-06.tmp"
+      ]
+    },
+    {
+      "body_index": 6,
+      "type": "paragraph",
+      "text": "",
+      "images": [
+        "image-07.png"
+      ]
+    },
+    {
+      "body_index": 7,
+      "type": "paragraph",
+      "text": "",
+      "images": [
+        "image-08.png"
+      ]
+    },
+    {
+      "body_index": 8,
+      "type": "paragraph",
+      "text": "",
+      "images": [
+        "image-09.png"
+      ]
+    }
+  ]
+}

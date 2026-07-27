@@ -4,21 +4,33 @@
       <RouterLink class="brand" to="/">NoMash Library</RouterLink>
 
       <nav aria-label="Primary navigation">
-        <ul class="nav nav-pills align-items-center gap-1">
+        <ul class="nav nav-pills align-items-center justify-content-center gap-1">
           <li class="nav-item">
-            <RouterLink to="/" class="nav-link">Home (Week 5)</RouterLink>
+            <RouterLink to="/" class="nav-link">Home (Lab 7)</RouterLink>
           </li>
           <li class="nav-item">
             <RouterLink to="/about" class="nav-link">About</RouterLink>
           </li>
-          <li v-if="!isAuthenticated" class="nav-item">
-            <RouterLink to="/login" class="nav-link">Login</RouterLink>
-          </li>
-          <li v-else class="nav-item">
-            <button type="button" class="nav-link logout-button" @click="handleLogout">
-              Logout
-            </button>
-          </li>
+          <template v-if="!currentFirebaseUser">
+            <li class="nav-item">
+              <RouterLink to="/register" class="nav-link">Register</RouterLink>
+            </li>
+            <li class="nav-item">
+              <RouterLink to="/firebase-login" class="nav-link">Firebase Login</RouterLink>
+            </li>
+          </template>
+          <template v-else>
+            <li class="nav-item">
+              <RouterLink to="/dashboard" class="nav-link">Dashboard</RouterLink>
+            </li>
+            <li class="nav-item">
+              <RouterLink to="/logout" class="nav-link">Log out</RouterLink>
+            </li>
+            <li class="user-summary">
+              <span class="role-badge">{{ roleLabel }}</span>
+              <span>{{ currentFirebaseUser.email }}</span>
+            </li>
+          </template>
         </ul>
       </nav>
     </div>
@@ -26,15 +38,10 @@
 </template>
 
 <script setup>
-import { useRouter } from 'vue-router'
-import { isAuthenticated, logout } from '@/services/auth'
+import { computed } from 'vue'
+import { currentFirebaseUser, currentUserRole } from '@/services/firebaseAuth'
 
-const router = useRouter()
-
-const handleLogout = () => {
-  logout()
-  router.push({ name: 'Login' })
-}
+const roleLabel = computed(() => (currentUserRole.value === 'librarian' ? 'Librarian' : 'Reader'))
 </script>
 
 <style scoped>
@@ -58,14 +65,31 @@ const handleLogout = () => {
   background: #0d6efd;
 }
 
-.logout-button {
-  border: 0;
-  background: transparent;
+.user-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #475569;
+  font-size: 0.85rem;
+  padding: 0 0.25rem;
+}
+
+.role-badge {
+  color: #fff;
+  background: #198754;
+  border-radius: 4px;
+  font-weight: 700;
+  padding: 0.25rem 0.45rem;
 }
 
 @media (max-width: 575.98px) {
   .site-header .container {
     justify-content: center !important;
+  }
+
+  .user-summary {
+    flex-basis: 100%;
+    justify-content: center;
   }
 }
 </style>

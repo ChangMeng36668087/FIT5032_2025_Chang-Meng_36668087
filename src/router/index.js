@@ -1,54 +1,73 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import { isAuthenticated } from '@/services/auth'
-import AccessDeniedView from '@/views/AccessDeniedView.vue'
+import { currentFirebaseUser, waitForFirebaseAuth } from '@/services/firebaseAuth'
 import AboutView from '@/views/AboutView.vue'
+import FirebaseRegisterView from '@/views/FirebaseRegisterView.vue'
+import FirebaseSigninView from '@/views/FirebaseSigninView.vue'
 import HomeView from '@/views/HomeView.vue'
-import LoginView from '@/views/LoginView.vue'
+import LogoutView from '@/views/LogoutView.vue'
+import RoleDashboardView from '@/views/RoleDashboardView.vue'
 
 const routes = [
   {
     path: '/',
     name: 'Home',
-    component: HomeView,
+    component: HomeView
   },
   {
     path: '/about',
     name: 'About',
     component: AboutView,
-    meta: { requiresAuth: true },
+    meta: { requiresAuth: true }
   },
   {
-    path: '/login',
-    name: 'Login',
-    component: LoginView,
+    path: '/register',
+    name: 'FirebaseRegister',
+    component: FirebaseRegisterView,
+    meta: { guestOnly: true }
   },
   {
-    path: '/access-denied',
-    name: 'AccessDenied',
-    component: AccessDeniedView,
+    path: '/firebase-login',
+    alias: ['/FireLogin', '/login'],
+    name: 'FirebaseLogin',
+    component: FirebaseSigninView,
+    meta: { guestOnly: true }
+  },
+  {
+    path: '/dashboard',
+    name: 'RoleDashboard',
+    component: RoleDashboardView,
+    meta: { requiresAuth: true }
+  },
+  {
+    path: '/logout',
+    name: 'Logout',
+    component: LogoutView,
+    meta: { requiresAuth: true }
   },
   {
     path: '/:pathMatch(.*)*',
-    redirect: { name: 'Home' },
-  },
+    redirect: { name: 'Home' }
+  }
 ]
 
 const router = createRouter({
   history: createWebHistory(),
   routes,
-  scrollBehavior: () => ({ top: 0 }),
+  scrollBehavior: () => ({ top: 0 })
 })
 
-router.beforeEach((to) => {
-  if (to.meta.requiresAuth && !isAuthenticated.value) {
+router.beforeEach(async (to) => {
+  await waitForFirebaseAuth()
+
+  if (to.meta.requiresAuth && !currentFirebaseUser.value) {
     return {
-      name: 'AccessDenied',
-      query: { redirect: to.fullPath },
+      name: 'FirebaseLogin',
+      query: { redirect: to.fullPath }
     }
   }
 
-  if (to.name === 'Login' && isAuthenticated.value) {
-    return { name: 'About' }
+  if (to.meta.guestOnly && currentFirebaseUser.value) {
+    return { name: 'RoleDashboard' }
   }
 })
 

@@ -5,6 +5,7 @@ import './assets/main.css'
 import { createApp } from 'vue'
 import App from './App.vue'
 import router from './router'
+import { initialiseFirebaseAuth } from './services/firebaseAuth'
 
 import PrimeVue from 'primevue/config'
 import Aura from '@primevue/themes/aura'
@@ -18,4 +19,5 @@ app.use(router)
 // app.component('DataTable', DataTable)
 // app.component('Column', Column)
 
+initialiseFirebaseAuth()
 app.mount('#app')

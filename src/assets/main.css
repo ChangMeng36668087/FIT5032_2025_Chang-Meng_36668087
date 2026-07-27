@@ -24,6 +24,18 @@ body {
   max-width: 960px;
 }
 
+.auth-width {
+  max-width: 620px;
+}
+
+.section-label {
+  color: #0d6efd;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
 .form-control,
 .form-select,
 .btn {
