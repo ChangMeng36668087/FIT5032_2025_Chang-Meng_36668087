@@ -2,8 +2,10 @@ import { createRouter, createWebHistory } from 'vue-router'
 import { currentFirebaseUser, waitForFirebaseAuth } from '@/services/firebaseAuth'
 import AddBookView from '@/views/AddBookView.vue'
 import AboutView from '@/views/AboutView.vue'
+import BookDataMarketplaceView from '@/views/BookDataMarketplaceView.vue'
 import FirebaseRegisterView from '@/views/FirebaseRegisterView.vue'
 import FirebaseSigninView from '@/views/FirebaseSigninView.vue'
+import GetBookCountView from '@/views/GetBookCountView.vue'
 import HomeView from '@/views/HomeView.vue'
 import LogoutView from '@/views/LogoutView.vue'
 import RoleDashboardView from '@/views/RoleDashboardView.vue'
@@ -50,6 +52,16 @@ const routes = [
     name: 'AddBook',
     component: AddBookView,
     meta: { requiresAuth: true }
+  },
+  {
+    path: '/book-count',
+    name: 'BookCount',
+    component: GetBookCountView
+  },
+  {
+    path: '/data-marketplace',
+    name: 'BookDataMarketplace',
+    component: BookDataMarketplaceView
   },
   {
     path: '/:pathMatch(.*)*',

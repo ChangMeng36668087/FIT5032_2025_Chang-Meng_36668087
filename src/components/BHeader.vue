@@ -6,10 +6,16 @@
       <nav aria-label="Primary navigation">
         <ul class="nav nav-pills align-items-center justify-content-center gap-1">
           <li class="nav-item">
-            <RouterLink to="/" class="nav-link">Home (Lab 8)</RouterLink>
+            <RouterLink to="/" class="nav-link">Home (Lab 9)</RouterLink>
           </li>
           <li class="nav-item">
             <RouterLink to="/about" class="nav-link">About</RouterLink>
+          </li>
+          <li class="nav-item">
+            <RouterLink to="/book-count" class="nav-link">Book Counter</RouterLink>
+          </li>
+          <li class="nav-item">
+            <RouterLink to="/data-marketplace" class="nav-link">Data Market</RouterLink>
           </li>
           <template v-if="!currentFirebaseUser">
             <li class="nav-item">

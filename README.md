@@ -1,75 +1,105 @@
-# NoMash Library - FIT5032 Lab 8
+# NoMash Library - FIT5032 Lab 9
 
-This branch extends the Firebase-authenticated library application with Cloud Firestore book management and constrained queries.
+This branch extends the Firebase-authenticated library application with HTTP Cloud Functions,
+a Firestore book counter and a live catalogue data marketplace.
 
-## Lab 8 Features
+## Lab 9 Features
 
-- Moves Firebase initialization into `src/Firebase/init.js`.
-- Adds numeric ISBN and book name records to the Firestore `books` collection.
-- Retrieves books with `where`, `orderBy` and `limit` constraints.
-- Allows Librarian users to update and delete book documents.
-- Gives Reader users query-only access to the book list.
-- Protects Firestore writes with role-aware security rules.
-- Keeps the Lab 7 Firebase registration, login, role and logout flows.
+- Adds a Node.js and Express health-check server for the setup activity.
+- Implements `countBooks` as a Firebase HTTP function.
+- Counts documents in the Firestore `books` collection.
+- Calls the deployed or emulated function from Vue with Axios.
+- Implements `bookDataMarketplace` for the D/HD task.
+- Converts Firestore book metadata into Academic or Commercial JSON data-package quotes.
+- Displays quote totals and a privacy-safe dataset preview in a responsive Vue page.
+- Supports Firebase Functions Emulator URLs through `.env.local`.
+- Retains the Lab 7 authentication and Lab 8 Firestore CRUD features.
 
 ## Branch
 
 ```sh
-git switch lab8
+git switch lab9
 ```
 
-## Firestore Setup
+## Install
 
-1. Keep the Lab 7 Firebase values in `.env.local`.
-2. Open Firebase Console -> Firestore Database -> Rules.
-3. Replace the current rules with the contents of `firestore.rules`.
-4. Publish the rules.
-5. Sign in with a Librarian account before adding, updating or deleting books.
-
-The ISBN query uses an inequality filter and orders by the same field, so Firestore's default
-single-field index is sufficient.
-
-The complete Firebase Rules, test data, screenshot and PDF workflow is documented in
-`LAB8_SUBMISSION_GUIDE.md`.
-
-## Main Lab 8 Files
-
-```text
-src/Firebase/init.js
-src/services/bookService.js
-src/views/AddBookView.vue
-src/components/BookList.vue
-src/router/index.js
-src/components/BHeader.vue
-firestore.rules
-```
-
-## Recommended IDE Setup
-
-[VSCode](https://marketplace.visualstudio.com/items?itemName=Vue.volar) with the Vue - Official extension.
-
-## Project Setup
+Install the Vue, Axios, Express and Firebase CLI dependencies:
 
 ```sh
 npm install
 ```
 
-The project uses Vue 3, Vue Router 4, Vite 5 and the modular Firebase JavaScript SDK.
-
-### Compile and Hot-Reload for Development
+Install the Cloud Functions dependencies:
 
 ```sh
-npm run dev
+cd functions
+npm install
+cd ..
 ```
 
-### Compile and Minify for Production
+## Local Commands
+
+```sh
+npm start
+npm run dev
+npm run functions:serve
+```
+
+The Node setup server uses `http://localhost:3000`. Vite normally uses
+`http://localhost:5173`, and the Functions Emulator normally uses
+`http://localhost:5001`.
+
+## Firebase Deployment
+
+Cloud deployment requires the project owner to sign in and control the billing account:
+
+```sh
+npx firebase login
+npx firebase use fit5032-lab7-274ad
+npm run functions:deploy
+```
+
+The Firebase project must be on the Blaze plan before Cloud Functions can be deployed.
+Review billing alerts and quotas before deployment. Do not place Firebase credentials or
+service-account files in Git.
+
+## Front-end Routes
+
+```text
+/book-count
+/data-marketplace
+```
+
+By default, the front end derives deployed function URLs from
+`VITE_FIREBASE_PROJECT_ID` and `VITE_FUNCTIONS_REGION`. To test the Functions Emulator,
+add the following line to `.env.local`, restart Vite, and sign in to the Firebase CLI:
+
+```env
+VITE_USE_FUNCTIONS_EMULATOR=true
+```
+
+The complete deployment, screenshot, Git and PDF workflow is documented in
+`LAB9_SUBMISSION_GUIDE.md`.
+
+## Main Lab 9 Files
+
+```text
+server.js
+firebase.json
+.firebaserc
+functions/index.js
+functions/package.json
+src/services/cloudFunctionService.js
+src/views/GetBookCountView.vue
+src/views/BookDataMarketplaceView.vue
+src/router/index.js
+src/components/BHeader.vue
+```
+
+## Verification
 
 ```sh
 npm run build
-```
-
-### Lint with ESLint
-
-```sh
-npm run lint
+npx eslint server.js src/services/cloudFunctionService.js src/views/GetBookCountView.vue
+node --check functions/index.js
 ```
