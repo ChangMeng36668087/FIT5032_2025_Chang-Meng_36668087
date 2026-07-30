@@ -1,88 +1,74 @@
-# NoMash Library - FIT5032 Lab 10
+# NoMash Library - FIT5032 Lab 11
 
-This branch extends the cumulative library application with an external weather API and
-two local JSON API views.
+This branch deploys the cumulative NoMash Library Vue application to Cloudflare Pages. It
+retains the Lab 10 OpenWeather and JSON API work and adds production deployment support for
+Vue Router history URLs such as `/WeatherCheck`.
 
-## Lab 10 Features
+## Lab 11 Features
 
-- Requests browser geolocation and displays current-location weather.
-- Searches weather by city and country code, such as `Clayton, AU`.
-- Uses the OpenWeather Geocoding API before requesting current weather by coordinates.
-- Requests metric units so temperatures are returned directly in Celsius.
-- Displays the matching OpenWeather icon, description, temperature, humidity and wind.
-- Builds author and book statistics from `src/assets/json/authors.json`.
-- Displays all six famous works as JSON at `GetAllBookAPI`.
-- Keeps OpenWeather credentials in `.env.local` instead of source control.
-- Retains the completed Lab 7-Lab 9 authentication, Firestore and Cloud Functions work.
+- Deploys the Vue/Vite project from the `lab11` Git branch to Cloudflare Pages.
+- Uses `npm run build` and publishes the generated `dist` directory.
+- Includes `public/_redirects` so direct visits and refreshes on Vue Router URLs load the app.
+- Uses HTTPS for OpenWeather requests and weather icons to avoid mixed-content blocking.
+- Reads the OpenWeather API key from the Cloudflare build environment.
+- Retains authentication, Firestore, Cloud Functions, weather search and JSON API pages.
 
 ## Branch
 
 ```sh
-git switch lab10
+git switch lab11
+git status
 ```
 
-Lab 10 branches from the latest completed Lab 9 commit, so the Cloud Functions work remains
-available as the cumulative base without mixing uncommitted Lab 9 changes into this branch.
-
-## Install
+## Local Setup
 
 ```sh
 npm install
-```
-
-Axios is already listed in `package.json`.
-
-## OpenWeather Setup
-
-1. Create or activate an account at OpenWeather.
-2. Copy the API key from the account API Keys page.
-3. Add the following line to `.env.local`:
-
-```env
-VITE_OPENWEATHER_API_KEY=your_openweather_api_key
-```
-
-4. Restart Vite after changing the environment file.
-
-Never add `.env.local` or a real API key to Git. New OpenWeather keys can take time to
-activate.
-
-## Run
-
-```sh
 npm run dev
 ```
 
-Main Lab 10 routes:
+Create `.env.local` from `.env.example` and enter the local Firebase and OpenWeather values.
+Never commit `.env.local` or a real API key.
+
+## Cloudflare Pages Build Settings
 
 ```text
-/WeatherCheck
-/CountBookAPI
-/GetAllBookAPI
+Production branch: lab11
+Framework preset: Vue
+Build command: npm run build
+Build output directory: dist
+Root directory: /
 ```
 
-On the weather page, allow browser location access to demonstrate current-location weather.
-City search uses the example `Clayton, AU`.
+Add `VITE_OPENWEATHER_API_KEY` and the required `VITE_FIREBASE_*` values under the Pages
+project's environment variables before redeploying. Vite substitutes these values at build
+time, so changing a variable requires a new deployment.
 
-## Main Lab 10 Files
+## Deployment Checks
+
+1. Open the generated `*.pages.dev` URL.
+2. Open `/WeatherCheck` using the navigation.
+3. Search for `Clayton, AU` and confirm the city, Celsius temperature and icon appear.
+4. Refresh the browser while still on `/WeatherCheck`.
+5. Open the complete `/WeatherCheck` URL in a new tab to verify the SPA fallback.
+
+The full Cloudflare, screenshot, Git and PDF workflow is documented in
+`LAB11_SUBMISSION_GUIDE.md`.
+
+## Main Lab 11 Files
 
 ```text
-src/services/weatherService.js
-src/services/authorApiService.js
-src/views/WeatherView.vue
-src/views/CountBookAPIView.vue
-src/views/GetAllBookAPIView.vue
+public/_redirects
 src/router/index.js
+src/services/weatherService.js
+src/views/WeatherView.vue
 src/components/BHeader.vue
 .env.example
 ```
-
-The full API-key, browser permission, screenshot, Git and PDF workflow is documented in
-`LAB10_SUBMISSION_GUIDE.md`.
 
 ## Verification
 
 ```sh
 npm run build
-npx eslint src/services/weatherService.js src/services/authorApiService.js src/views/WeatherView.vue
+Get-Content dist/_redirects
 ```
