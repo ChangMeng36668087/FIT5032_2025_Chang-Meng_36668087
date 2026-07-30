@@ -1,105 +1,88 @@
-# NoMash Library - FIT5032 Lab 9
+# NoMash Library - FIT5032 Lab 10
 
-This branch extends the Firebase-authenticated library application with HTTP Cloud Functions,
-a Firestore book counter and a live catalogue data marketplace.
+This branch extends the cumulative library application with an external weather API and
+two local JSON API views.
 
-## Lab 9 Features
+## Lab 10 Features
 
-- Adds a Node.js and Express health-check server for the setup activity.
-- Implements `countBooks` as a Firebase HTTP function.
-- Counts documents in the Firestore `books` collection.
-- Calls the deployed or emulated function from Vue with Axios.
-- Implements `bookDataMarketplace` for the D/HD task.
-- Converts Firestore book metadata into Academic or Commercial JSON data-package quotes.
-- Displays quote totals and a privacy-safe dataset preview in a responsive Vue page.
-- Supports Firebase Functions Emulator URLs through `.env.local`.
-- Retains the Lab 7 authentication and Lab 8 Firestore CRUD features.
+- Requests browser geolocation and displays current-location weather.
+- Searches weather by city and country code, such as `Clayton, AU`.
+- Uses the OpenWeather Geocoding API before requesting current weather by coordinates.
+- Requests metric units so temperatures are returned directly in Celsius.
+- Displays the matching OpenWeather icon, description, temperature, humidity and wind.
+- Builds author and book statistics from `src/assets/json/authors.json`.
+- Displays all six famous works as JSON at `GetAllBookAPI`.
+- Keeps OpenWeather credentials in `.env.local` instead of source control.
+- Retains the completed Lab 7-Lab 9 authentication, Firestore and Cloud Functions work.
 
 ## Branch
 
 ```sh
-git switch lab9
+git switch lab10
 ```
+
+Lab 10 branches from the latest completed Lab 9 commit, so the Cloud Functions work remains
+available as the cumulative base without mixing uncommitted Lab 9 changes into this branch.
 
 ## Install
 
-Install the Vue, Axios, Express and Firebase CLI dependencies:
-
 ```sh
 npm install
 ```
 
-Install the Cloud Functions dependencies:
+Axios is already listed in `package.json`.
 
-```sh
-cd functions
-npm install
-cd ..
-```
+## OpenWeather Setup
 
-## Local Commands
-
-```sh
-npm start
-npm run dev
-npm run functions:serve
-```
-
-The Node setup server uses `http://localhost:3000`. Vite normally uses
-`http://localhost:5173`, and the Functions Emulator normally uses
-`http://localhost:5001`.
-
-## Firebase Deployment
-
-Cloud deployment requires the project owner to sign in and control the billing account:
-
-```sh
-npx firebase login
-npx firebase use fit5032-lab7-274ad
-npm run functions:deploy
-```
-
-The Firebase project must be on the Blaze plan before Cloud Functions can be deployed.
-Review billing alerts and quotas before deployment. Do not place Firebase credentials or
-service-account files in Git.
-
-## Front-end Routes
-
-```text
-/book-count
-/data-marketplace
-```
-
-By default, the front end derives deployed function URLs from
-`VITE_FIREBASE_PROJECT_ID` and `VITE_FUNCTIONS_REGION`. To test the Functions Emulator,
-add the following line to `.env.local`, restart Vite, and sign in to the Firebase CLI:
+1. Create or activate an account at OpenWeather.
+2. Copy the API key from the account API Keys page.
+3. Add the following line to `.env.local`:
 
 ```env
-VITE_USE_FUNCTIONS_EMULATOR=true
+VITE_OPENWEATHER_API_KEY=your_openweather_api_key
 ```
 
-The complete deployment, screenshot, Git and PDF workflow is documented in
-`LAB9_SUBMISSION_GUIDE.md`.
+4. Restart Vite after changing the environment file.
 
-## Main Lab 9 Files
+Never add `.env.local` or a real API key to Git. New OpenWeather keys can take time to
+activate.
+
+## Run
+
+```sh
+npm run dev
+```
+
+Main Lab 10 routes:
 
 ```text
-server.js
-firebase.json
-.firebaserc
-functions/index.js
-functions/package.json
-src/services/cloudFunctionService.js
-src/views/GetBookCountView.vue
-src/views/BookDataMarketplaceView.vue
+/WeatherCheck
+/CountBookAPI
+/GetAllBookAPI
+```
+
+On the weather page, allow browser location access to demonstrate current-location weather.
+City search uses the example `Clayton, AU`.
+
+## Main Lab 10 Files
+
+```text
+src/services/weatherService.js
+src/services/authorApiService.js
+src/views/WeatherView.vue
+src/views/CountBookAPIView.vue
+src/views/GetAllBookAPIView.vue
 src/router/index.js
 src/components/BHeader.vue
+.env.example
 ```
+
+The full API-key, browser permission, screenshot, Git and PDF workflow is documented in
+`LAB10_SUBMISSION_GUIDE.md`.
 
 ## Verification
 
 ```sh
 npm run build
-npx eslint server.js src/services/cloudFunctionService.js src/views/GetBookCountView.vue
-node --check functions/index.js
+npx eslint src/services/weatherService.js src/services/authorApiService.js src/views/WeatherView.vue
 ```

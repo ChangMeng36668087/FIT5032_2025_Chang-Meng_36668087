@@ -3,12 +3,15 @@ import { currentFirebaseUser, waitForFirebaseAuth } from '@/services/firebaseAut
 import AddBookView from '@/views/AddBookView.vue'
 import AboutView from '@/views/AboutView.vue'
 import BookDataMarketplaceView from '@/views/BookDataMarketplaceView.vue'
+import CountBookAPIView from '@/views/CountBookAPIView.vue'
 import FirebaseRegisterView from '@/views/FirebaseRegisterView.vue'
 import FirebaseSigninView from '@/views/FirebaseSigninView.vue'
+import GetAllBookAPIView from '@/views/GetAllBookAPIView.vue'
 import GetBookCountView from '@/views/GetBookCountView.vue'
 import HomeView from '@/views/HomeView.vue'
 import LogoutView from '@/views/LogoutView.vue'
 import RoleDashboardView from '@/views/RoleDashboardView.vue'
+import WeatherView from '@/views/WeatherView.vue'
 
 const routes = [
   {
@@ -62,6 +65,22 @@ const routes = [
     path: '/data-marketplace',
     name: 'BookDataMarketplace',
     component: BookDataMarketplaceView
+  },
+  {
+    path: '/WeatherCheck',
+    alias: ['/weather'],
+    name: 'GetWeather',
+    component: WeatherView
+  },
+  {
+    path: '/CountBookAPI',
+    name: 'CountBookAPI',
+    component: CountBookAPIView
+  },
+  {
+    path: '/GetAllBookAPI',
+    name: 'GetAllBookAPI',
+    component: GetAllBookAPIView
   },
   {
     path: '/:pathMatch(.*)*',
