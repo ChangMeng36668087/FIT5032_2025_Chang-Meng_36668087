@@ -1,74 +1,83 @@
-# NoMash Library - FIT5032 Lab 11
+# NoMash Library - FIT5032 Lab 12
 
-This branch deploys the cumulative NoMash Library Vue application to Cloudflare Pages. It
-retains the Lab 10 OpenWeather and JSON API work and adds production deployment support for
-Vue Router history URLs such as `/WeatherCheck`.
+This branch adds a GitHub Actions CI/CD pipeline that builds the cumulative Vue/Vite
+application and deploys the generated static site to GitHub Pages.
 
-## Lab 11 Features
+## Lab 12 Features
 
-- Deploys the Vue/Vite project from the `lab11` Git branch to Cloudflare Pages.
-- Uses `npm run build` and publishes the generated `dist` directory.
-- Includes `public/_redirects` so direct visits and refreshes on Vue Router URLs load the app.
-- Uses HTTPS for OpenWeather requests and weather icons to avoid mixed-content blocking.
-- Reads the OpenWeather API key from the Cloudflare build environment.
-- Retains authentication, Firestore, Cloud Functions, weather search and JSON API pages.
+- Runs CI/CD automatically whenever the `lab12` branch is pushed.
+- Allows a manual deployment from the GitHub Actions tab with `workflow_dispatch`.
+- Installs reproducible dependencies with `npm ci`.
+- Builds the Vue application with the repository-specific GitHub Pages base path.
+- Uploads `dist` as a GitHub Pages artifact and deploys it with GitHub's official actions.
+- Copies `index.html` to `404.html` so Vue Router history URLs can load on GitHub Pages.
+- Preserves `/` as the local and Cloudflare base path.
+- Passes Firebase and OpenWeather configuration from GitHub Actions secrets.
+- Includes researched submission answers about TTFB reduction and hotlink prevention.
 
 ## Branch
 
 ```sh
-git switch lab11
+git switch lab12
 git status
 ```
 
-## Local Setup
+## Local Development
 
 ```sh
 npm install
 npm run dev
 ```
 
-Create `.env.local` from `.env.example` and enter the local Firebase and OpenWeather values.
-Never commit `.env.local` or a real API key.
+Local development continues to use `/` as its base URL.
 
-## Cloudflare Pages Build Settings
+## Local GitHub Pages Build Test
 
-```text
-Production branch: lab11
-Framework preset: Vue
-Build command: npm run build
-Build output directory: dist
-Root directory: /
+PowerShell:
+
+```powershell
+$env:VITE_BASE_PATH="/FIT5032_2026_ChangMeng_36668087_Lab/"
+npm run build
+Remove-Item Env:VITE_BASE_PATH
 ```
 
-Add `VITE_OPENWEATHER_API_KEY` and the required `VITE_FIREBASE_*` values under the Pages
-project's environment variables before redeploying. Vite substitutes these values at build
-time, so changing a variable requires a new deployment.
-
-## Deployment Checks
-
-1. Open the generated `*.pages.dev` URL.
-2. Open `/WeatherCheck` using the navigation.
-3. Search for `Clayton, AU` and confirm the city, Celsius temperature and icon appear.
-4. Refresh the browser while still on `/WeatherCheck`.
-5. Open the complete `/WeatherCheck` URL in a new tab to verify the SPA fallback.
-
-The full Cloudflare, screenshot, Git and PDF workflow is documented in
-`LAB11_SUBMISSION_GUIDE.md`.
-
-## Main Lab 11 Files
+The generated asset URLs should begin with:
 
 ```text
-public/_redirects
+/FIT5032_2026_ChangMeng_36668087_Lab/
+```
+
+## GitHub Pages Setup
+
+1. Open the repository's **Settings -> Pages** page.
+2. Set **Source** to **GitHub Actions**.
+3. Add the required `VITE_*` values under
+   **Settings -> Secrets and variables -> Actions**.
+4. Push the completed branch to `origin/lab12`.
+5. Watch **Deploy Lab 12 to GitHub Pages** in the Actions tab.
+
+Expected deployment address:
+
+```text
+https://changmeng36668087.github.io/FIT5032_2026_ChangMeng_36668087_Lab/
+```
+
+## Main Lab 12 Files
+
+```text
+.github/workflows/deploy.yml
+vite.config.js
 src/router/index.js
-src/services/weatherService.js
-src/views/WeatherView.vue
 src/components/BHeader.vue
-.env.example
+LAB12_SUBMISSION_GUIDE.md
 ```
 
 ## Verification
 
 ```sh
 npm run build
-Get-Content dist/_redirects
+npx eslint vite.config.js src/router/index.js src/components/BHeader.vue
 ```
+
+The complete GitHub Pages, Actions screenshot, research answer and PDF workflow is in
+`LAB12_SUBMISSION_GUIDE.md`.
